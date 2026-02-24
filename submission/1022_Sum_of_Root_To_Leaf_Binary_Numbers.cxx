@@ -32,15 +32,9 @@ struct TreeNode {
 };
 
 int sumRootToLeaf(TreeNode* root, int val = 0) {
-    if (!root) return 0;
-
-    val = (val * 2 + root->val);
-    if (root->left == root->right)
-        return val;
-    else
-        return sumRootToLeaf(root->left, val) + sumRootToLeaf(root->right, val);
+    return root == nullptr ? 0 : root->left == root->right ? val * 2 + root->val
+                                                           : sumRootToLeaf(root->left, val * 2 + root->val) +
+                                                                 sumRootToLeaf(root->right, val * 2 + root->val);
 }
-}
-;
 
 int main(int argc, char** argv) { return 0; }
