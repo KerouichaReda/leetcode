@@ -8,7 +8,11 @@
 .vscode/settings.json
 !Documentation/
 !submission/
-
+!cpp/
+!php/
+!js/
+!python/
+!sql
 # Prerequisites
 *.d
 
