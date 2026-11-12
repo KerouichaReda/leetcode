@@ -31,13 +31,13 @@
 
 int maxNumberOfBalloons(std::string text) {
     std::map<char, int> m_;
-    const std::map<char, int> target_ = {{'b', 1}, {'a', 1}, {'l', 2}, {'o', 2}, {'n', 1}};
+    const std::vector<std::pair<char,int>> target_ = {{'b',1},{'a',1},{'l',2},{'o',2},{'n',1}};
     for (const char& c : text) {
         m_[c]++;
     }
     int solution = text.size();
-    for (const std::pair<char, int> p : target_) {
-        solution = std::min(solution, m_[p.first] / (p.second));
+    for (const std::pair<char, int>& p : target_) {
+        solution = std::min(solution, m_[p.first] / p.second);
     }
 
     return solution;

@@ -12,7 +12,7 @@
 !php/
 !js/
 !python/
-!sql
+!sql/
 # Prerequisites
 *.d
 

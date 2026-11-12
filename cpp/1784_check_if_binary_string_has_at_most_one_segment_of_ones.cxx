@@ -20,14 +20,20 @@
  *
  *
  */
- 
- #include <iostream>
- #include <set>
- #include <string>
- #include <vector>
- #include <map>
- #include <numeric>
- #include <algorithm>
- 
- int main(int argc, char** argv) { return 0; }
-    
+
+#include <iostream>
+#include <set>
+#include <string>
+#include <vector>
+#include <map>
+#include <numeric>
+#include <algorithm>
+
+bool checkOnesSegment(std::string s) {
+    for (int i = 1, size = s.size(); i < size; i++) {
+        if ((s[i] - s[i - 1]) == 1) return false;
+    }
+    return true;
+}
+
+int main(int argc, char** argv) { return 0; }
