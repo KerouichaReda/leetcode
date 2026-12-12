@@ -20,14 +20,23 @@
  *
  *
  */
- 
- #include <iostream>
- #include <set>
- #include <string>
- #include <vector>
- #include <map>
- #include <numeric>
- #include <algorithm>
- 
- int main(int argc, char** argv) { return 0; }
-    
+
+#include <iostream>
+#include <set>
+#include <string>
+#include <vector>
+#include <map>
+#include <numeric>
+#include <algorithm>
+
+std::int64_t maxProduct(std::vector<int>& nums) {
+    std::nth_element(nums.begin(), nums.begin() + 2, nums.end(),
+                     [](int a, int b) { return std::abs(a) > std::abs(b); });
+    return std::abs(std::int64_t{100000} * nums[0] * nums[1]);
+}
+
+int main(int argc, char** argv) {
+    std::vector<int> nums = {-5, 7, 0};
+    std::cout << maxProduct(nums) << std::endl;
+    return 0;
+}
