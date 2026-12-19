@@ -29,10 +29,12 @@
 #include <numeric>
 #include <algorithm>
 
-int secondsBetweenTimes(std::string s, std::string e) {
-    return ((((e[0] - '0') * 10 + (e[1] - '0')) * 3600) + ((e[3] - '0') * 10 + (e[4] - '0')) * 60) + (e[6] - '0') * 10 +
-           (e[7] - '0') - (((((s[0] - '0') * 10 + (s[1] - '0')) * 3600) + ((s[3] - '0') * 10 + (s[4] - '0')) * 60) +
-                           (s[6] - '0') * 10 + (s[7] - '0'));
+int secondsBetweenTimes(const std::string& s, const std::string& e) {
+    auto toSeconds = [&](const std::string& t) {
+        auto d = [&](int i) { return (t[i] - '0') * 10 + (t[i + 1] - '0'); };
+        return d(0) * 3600 + d(3) * 60 + d(6);
+    };
+    return toSeconds(e) - toSeconds(s);
 }
 
 int main(int argc, char** argv) { return 0; }
