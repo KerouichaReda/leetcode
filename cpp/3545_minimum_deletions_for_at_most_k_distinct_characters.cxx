@@ -20,14 +20,32 @@
  *
  *
  */
- 
- #include <iostream>
- #include <set>
- #include <string>
- #include <vector>
- #include <map>
- #include <numeric>
- #include <algorithm>
- 
- int main(int argc, char** argv) { return 0; }
-    
+
+#include <iostream>
+#include <set>
+#include <string>
+#include <vector>
+#include <map>
+#include <numeric>
+#include <algorithm>
+
+int minDeletion(std::string s, int k) {
+    std::vector<int> freq(26, 0);
+    std::int32_t solution{0};
+    for (char c : s) {
+        freq[c - 'a']++;
+    }
+    std::sort(freq.rbegin(), freq.rend());
+    while (freq.size() > k) {
+        solution += freq.back();
+        freq.pop_back();
+    }
+    return solution;
+}
+
+int main(int argc, char** argv) {
+    std::string s = "abc";
+    int k = 2;
+    std::cout << minDeletion(s, k) << std::endl;
+    return 0;
+}
